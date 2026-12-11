@@ -63,12 +63,18 @@ optional arguments:
 ```
 
 #### Examples
+
+In PowerShell or a POSIX shell, quote Windows paths with single quotes so
+spaces and backslashes reach `pylnk3` unchanged. The target does not need to
+exist on the machine creating the shortcut.
+
 ```sh
-pylnk3 p filename.lnk
-pylnk3 c c:\prog.exe shortcut.lnk
-pylnk3 c \\192.168.1.1\share\file.doc doc.lnk
-pylnk3 create c:\1.txt text.lnk -m Minimized -d "Description"
+pylnk3 create 'C:\Docs\Project Notes.txt' 'project-notes.lnk' --description 'Project notes'
+pylnk3 parse 'project-notes.lnk' path
 ```
+
+The second command prints `C:\Docs\Project Notes.txt`. If you use Windows
+Command Prompt (`cmd.exe`), use double quotes instead of single quotes.
 
 ## Changes
 
